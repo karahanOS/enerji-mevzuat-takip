@@ -51,6 +51,10 @@ sources:
       exclude_title_pattern: 'Uzlaştırma Bildirimi|Planlı Bakım|Bakım Çalışması|Serbest Tüketici Hareketleri|Teminat Hesaplamaları|Organize YEK-G Piyasası$|Eğitim|Personel'
       doc_type: DUYURU
       institution: Enerji Piyasaları İşletme A.Ş.
+      # Detay sayfasında metin, tarih/saat satırından ("01.12.2026 / 11:52") sonra başlar; sonrasındaki "… DUYURULARI"
+      # listesi diğer duyuruların başlıklarıdır (ör. "31.12.2030 Tarihine Kadar…" uyum tarihi sanılıyordu).
+      text_start_after: '^\d{2}\.\d{2}\.\d{4} / \d{2}:\d{2}(\nA)?$'
+      text_end_before: '^(ELEKTRİK PİYASASI|DOĞAL GAZ PİYASASI|ÇEVRESEL PİYASALAR?) DUYURULARI$|^EPİAŞ MOBİL UYGULAMA$'
 
   - key: epias_dogalgaz_duyurulari
     name: EPİAŞ – Doğal Gaz Piyasası Duyuruları
@@ -66,6 +70,10 @@ sources:
       exclude_title_pattern: 'Uzlaştırma Bildirimi|Planlı Bakım|Bakım Çalışması|Teminat Hesaplamaları|Eğitim|Personel'
       doc_type: DUYURU
       institution: Enerji Piyasaları İşletme A.Ş.
+      # Detay sayfasında metin, tarih/saat satırından ("01.12.2026 / 11:52") sonra başlar; sonrasındaki "… DUYURULARI"
+      # listesi diğer duyuruların başlıklarıdır (ör. "31.12.2030 Tarihine Kadar…" uyum tarihi sanılıyordu).
+      text_start_after: '^\d{2}\.\d{2}\.\d{4} / \d{2}:\d{2}(\nA)?$'
+      text_end_before: '^(ELEKTRİK PİYASASI|DOĞAL GAZ PİYASASI|ÇEVRESEL PİYASALAR?) DUYURULARI$|^EPİAŞ MOBİL UYGULAMA$'
 
   - key: epias_cevresel_duyurulari
     name: EPİAŞ – Çevresel Piyasalar (YEK-G, karbon) Duyuruları
@@ -81,6 +89,10 @@ sources:
       exclude_title_pattern: 'Organize YEK-G Piyasası$|Planlı Bakım|Eğitim|Personel'
       doc_type: DUYURU
       institution: Enerji Piyasaları İşletme A.Ş.
+      # Detay sayfasında metin, tarih/saat satırından ("01.12.2026 / 11:52") sonra başlar; sonrasındaki "… DUYURULARI"
+      # listesi diğer duyuruların başlıklarıdır (ör. "31.12.2030 Tarihine Kadar…" uyum tarihi sanılıyordu).
+      text_start_after: '^\d{2}\.\d{2}\.\d{4} / \d{2}:\d{2}(\nA)?$'
+      text_end_before: '^(ELEKTRİK PİYASASI|DOĞAL GAZ PİYASASI|ÇEVRESEL PİYASALAR?) DUYURULARI$|^EPİAŞ MOBİL UYGULAMA$'
 
   - key: etkb_duyurular
     name: Enerji ve Tabii Kaynaklar Bakanlığı – Duyurular
