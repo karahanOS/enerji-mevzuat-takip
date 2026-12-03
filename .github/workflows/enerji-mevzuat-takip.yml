@@ -46,7 +46,8 @@ concurrency:
 jobs:
   tarama:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # Tarama zaman bütçesi (SCAN_TIME_BUDGET_MINUTES=18) aşılınca OCR atlanır; kalan süre AI ve e-posta içindir.
+    timeout-minutes: 40
     steps:
       # Secret'lar tanımlı değilse (ör. şablonun kendi deposu) iş, ağa çıkmadan ve veri dalı
       # oluşturmadan başarıyla biter. Elle "E-posta gönderilsin mi: hayır" ile tetiklenirse

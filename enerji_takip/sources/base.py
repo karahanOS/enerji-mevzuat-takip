@@ -118,8 +118,13 @@ def _ocr_fallback(result: FetchResult) -> str:
     from ..config import get_settings
     from .ocr import ocr_pdf
 
+    from .. import deadline
+
     st = get_settings()
     if not st.ocr_enabled or not result.is_pdf:
+        return ""
+    if deadline.exceeded():
+        log.warning("Tarama zaman bütçesi doldu; OCR atlandı: %s", result.url)
         return ""
     return ocr_pdf(result.content, max_pages=st.ocr_max_pages)
 
