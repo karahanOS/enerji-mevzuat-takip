@@ -147,6 +147,8 @@ class Settings:
     rg_first_run_days: int = 1
     ocr_enabled: bool = True
     ocr_max_pages: int = 25
+    # Tarama (kaynak toplama) için dakika; aşılınca OCR ve indirme tekrarları atlanır. AI ve e-posta için pay bırakır.
+    scan_time_budget_minutes: int = 18
 
     # Yapılandırma dosyaları (varsayılanlar pakette; config/ altına kopyalanarak özelleştirilir)
     sources_file: Path = field(default_factory=lambda: config_path("sources.yaml"))
@@ -220,6 +222,7 @@ class Settings:
         s.rg_first_run_days = _env_int("RG_FIRST_RUN_DAYS", s.rg_first_run_days)
         s.ocr_enabled = _env("OCR_ENABLED", "true").lower() not in ("0", "false", "hayir", "no")
         s.ocr_max_pages = _env_int("OCR_MAX_PAGES", s.ocr_max_pages)
+        s.scan_time_budget_minutes = _env_int("SCAN_TIME_BUDGET_MINUTES", s.scan_time_budget_minutes)
 
         for attr, var in (("sources_file", "SOURCES_FILE"), ("taxonomy_file", "TAXONOMY_FILE"),
                           ("profile_file", "PROFILE_FILE"), ("report_preview_dir", "REPORT_DIR"),

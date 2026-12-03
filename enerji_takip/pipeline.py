@@ -23,6 +23,7 @@ from .analysis.analyzer import MAX_ANALYSIS_ATTEMPTS_TOTAL, RegulatoryAnalyzer, 
 from .analysis.llm import LLMChain, build_chain
 from .classification import apply_classification
 from .domain import Domain
+from . import deadline
 from .config import Settings, get_settings
 from .db import check_connection, init_db, session_scope, set_setting, get_setting, with_db_retry
 from .detection.engine import ChangeDetectionEngine, DetectionStats
@@ -176,6 +177,7 @@ class Pipeline:
         (MCP'de "son N günü getir" denince kurum duyuruları da gelsin)."""
         self._baseline_since = baseline_since
         setup_logging(self.settings)
+        deadline.start(self.settings.scan_time_budget_minutes * 60)
         result = RunResult()
         try:
             self._ensure_db()

@@ -10,6 +10,7 @@ from urllib.parse import urljoin, urlparse
 
 import httpx
 
+from . import deadline
 from .config import Settings, get_settings
 
 log = logging.getLogger(__name__)
@@ -156,6 +157,8 @@ class Fetcher:
         parsed = urlparse(url)
         host = f"{parsed.scheme}://{parsed.netloc}"
         last_error: Exception | None = None
+        if deadline.exceeded():
+            attempts = 1  # zaman bütçesi doldu: tekrar deneme yok
         for attempt in range(1, attempts + 1):
             self._throttle(host)
             try:
